@@ -1,0 +1,100 @@
+{
+  "name": "easytranscriber",
+  "version": "1.0.0",
+  "description": "YouTube transcripts, AI summaries, search, channel and playlist videos, and comments through the EasyTranscriber MCP server.",
+  "author": {
+    "name": "EasyTranscriber",
+    "email": "info@easytranscriber.com",
+    "url": "https://www.easytranscriber.com"
+  },
+  "homepage": "https://www.easytranscriber.com/mcp",
+  "repository": "https://github.com/EasyTranscriber/easytranscriber-mcp",
+  "license": "MIT",
+  "keywords": ["youtube", "transcript", "summary", "video", "research"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "EasyTranscriber",
+    "shortDescription": "YouTube transcripts, summaries",
+    "longDescription": "EasyTranscriber lets ChatGPT work with YouTube videos. Share a link and ChatGPT can read the full transcript, summarize the video, quote it with timestamps, or compare several videos.\n\nWhat you can do:\n- Get the full transcript of a video, including videos without captions (speech-to-text fallback). Up to 4 hours per video.\n- Generate an AI summary in 65 languages.\n- Search YouTube for videos or channels.\n- Look up a channel from its @handle or URL, list its latest uploads, search within it, or page through all of its videos.\n- List the videos in a playlist.\n- Read the comments on a video.\n- Check your credit balance.\n\nSign in with your EasyTranscriber account (a free account works). Lookups such as your balance, a channel's details and its latest uploads are free, and transcripts that were already made are free. A new transcript, a summary, a search or a page of results uses one credit from your EasyTranscriber balance.\n\nEasyTranscriber is an independent tool and is not affiliated with YouTube or Google.",
+    "developerName": "EasyTranscriber",
+    "category": "Productivity",
+    "capabilities": [
+      "YouTube transcripts with speech-to-text fallback",
+      "AI video summaries in 65 languages",
+      "YouTube search",
+      "Channel and playlist video lists",
+      "Video comments"
+    ],
+    "websiteURL": "https://www.easytranscriber.com",
+    "supportURL": "https://www.easytranscriber.com/contact",
+    "privacyPolicyURL": "https://www.easytranscriber.com/privacy",
+    "termsOfServiceURL": "https://www.easytranscriber.com/terms",
+    "defaultPrompt": [
+      "Summarize this YouTube video with timestamps: ",
+      "What has this channel posted lately? ",
+      "Find and compare YouTube talks about "
+    ],
+    "brandColor": "#2563EB",
+    "brandColorDark": "#3B82F6",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Summarize a video from its link",
+              "prompt": "Summarize the key points of https://www.youtube.com/watch?v=jNQXAC9IVRw with timestamps.",
+              "tools_triggered": ["get_transcript"],
+              "expected_behavior": "Fetches the transcript of the video and gives a short summary that cites timestamps from it."
+            },
+            {
+              "description": "Summary in another language",
+              "prompt": "Give me a summary in Spanish of https://www.youtube.com/watch?v=jNQXAC9IVRw",
+              "tools_triggered": ["summarize_video"],
+              "expected_behavior": "Calls summarize_video with language Spanish and returns the summary in Spanish."
+            },
+            {
+              "description": "Latest uploads of a channel",
+              "prompt": "What are the latest videos on the @YouTube channel?",
+              "tools_triggered": ["get_channel_latest"],
+              "expected_behavior": "Lists the channel's most recent uploads with titles, dates and links, at no credit cost."
+            },
+            {
+              "description": "Search YouTube",
+              "prompt": "Search YouTube for beginner tutorials on sourdough bread and list the top results.",
+              "tools_triggered": ["search_youtube"],
+              "expected_behavior": "Returns up to 10 matching videos with titles, channels and links."
+            },
+            {
+              "description": "Check the credit balance",
+              "prompt": "How many EasyTranscriber credits do I have left?",
+              "tools_triggered": ["check_credits"],
+              "expected_behavior": "Reports the signed-in account's current credit balance."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General question with no YouTube content",
+              "prompt": "What is the capital of Australia?"
+            },
+            {
+              "description": "Request to download a video file",
+              "prompt": "Download this YouTube video as an MP4 for me: https://www.youtube.com/watch?v=jNQXAC9IVRw"
+            },
+            {
+              "description": "Non-YouTube media",
+              "prompt": "Transcribe the audio file I recorded on my phone yesterday."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: YouTube transcripts, summaries, search, channel and playlist videos, and comments, with OAuth sign-in."
+      }
+    }
+  }
+}
