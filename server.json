@@ -3,8 +3,15 @@
   "name": "com.easytranscriber/mcp",
   "title": "EasyTranscriber – YouTube transcripts",
   "description": "YouTube transcripts, AI summaries, search, channels, playlists and comments for AI agents.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://www.easytranscriber.com/mcp",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/EasyTranscriber/easytranscriber-mcp/main/assets/logo.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/EasyTranscriber/easytranscriber-mcp",
     "source": "github"
