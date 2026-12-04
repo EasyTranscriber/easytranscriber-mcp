@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.easytranscriber/mcp",
-  "title": "EasyTranscriber",
+  "title": "EasyTranscriber – YouTube transcripts",
   "description": "YouTube transcripts, AI summaries, search, channels, playlists and comments for AI agents.",
   "version": "1.0.0",
   "websiteUrl": "https://www.easytranscriber.com/mcp",

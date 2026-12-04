@@ -1,4 +1,4 @@
-# EasyTranscriber MCP server
+# EasyTranscriber – YouTube transcripts (MCP server)
 
 YouTube transcripts, AI summaries, search, channels, playlists and comments for
 AI agents, through one remote MCP server.
