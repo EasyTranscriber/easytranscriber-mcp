@@ -1,0 +1,15 @@
+{
+  "name": "easytranscriber",
+  "owner": {
+    "name": "EasyTranscriber",
+    "url": "https://www.easytranscriber.com"
+  },
+  "plugins": [
+    {
+      "name": "easytranscriber",
+      "source": "./",
+      "description": "YouTube transcripts, AI summaries, search, channels, playlists and comments through the EasyTranscriber MCP server."
+    }
+  ],
+  "description": "EasyTranscriber plugin: YouTube transcripts and AI summaries for Claude Code."
+}

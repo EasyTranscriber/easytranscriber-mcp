@@ -1,0 +1,28 @@
+{
+  "name": "easytranscriber",
+  "version": "1.0.0",
+  "description": "YouTube transcripts, AI summaries, search, channels, playlists and comments through the EasyTranscriber MCP server.",
+  "author": {
+    "name": "EasyTranscriber",
+    "url": "https://www.easytranscriber.com"
+  },
+  "homepage": "https://www.easytranscriber.com/mcp",
+  "repository": "https://github.com/EasyTranscriber/easytranscriber-mcp",
+  "license": "MIT",
+  "keywords": [
+    "youtube",
+    "transcript",
+    "summary",
+    "mcp"
+  ],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "EasyTranscriber API key",
+      "description": "Your et_... key from https://www.easytranscriber.com/dashboard/api-keys",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "privacyPolicyUrl": "https://www.easytranscriber.com/privacy"
+}

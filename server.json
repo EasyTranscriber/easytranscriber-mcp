@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.easytranscriber/mcp",
+  "title": "EasyTranscriber",
+  "description": "YouTube transcripts, AI summaries, search, channels, playlists and comments for AI agents.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.easytranscriber.com/mcp",
+  "repository": {
+    "url": "https://github.com/EasyTranscriber/easytranscriber-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.easytranscriber.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your EasyTranscriber API key, sent as a Bearer token. Create a free key at https://www.easytranscriber.com/dashboard/api-keys",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "api_key": {
+              "description": "EasyTranscriber API key (et_...)",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

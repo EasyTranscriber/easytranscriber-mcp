@@ -1,0 +1,22 @@
+{
+  "name": "easytranscriber",
+  "version": "1.0.0",
+  "description": "YouTube transcripts, AI summaries, search, channels, playlists and comments through the EasyTranscriber MCP server.",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "EasyTranscriber API key",
+      "description": "Your et_... key from https://www.easytranscriber.com/dashboard/api-keys",
+      "envVar": "EASYTRANSCRIBER_API_KEY",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "easytranscriber": {
+      "httpUrl": "https://mcp.easytranscriber.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${EASYTRANSCRIBER_API_KEY}"
+      }
+    }
+  }
+}

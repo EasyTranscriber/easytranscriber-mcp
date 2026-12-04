@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "easytranscriber": {
+      "type": "http",
+      "url": "https://mcp.easytranscriber.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  }
+}
